@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NURI CONVERTER — Валюта конвертері</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #080d18;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    padding: 24px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #202b40;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #668cff;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: #aebbd1;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #7294ff;
+}
+
+.status {
+    background: #123323;
+    color: #4ade80;
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.converter {
+    width: 100%;
+    max-width: 510px;
+    background: #111a2a;
+    border: 1px solid #27354c;
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 20px 60px #0006;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #8c9bb3;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.field {
+    background: #1b273a;
+    border: 1px solid #33425b;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+label {
+    display: block;
+    color: #8e9bb0;
+    font-size: 12px;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+}
+
+.input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+select {
+    width: 135px;
+    padding: 12px 7px;
+    border: none;
+    border-radius: 9px;
+    background: #293950;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.swap {
+    width: 46px;
+    height: 46px;
+    display: block;
+    margin: 12px auto;
+    border: 1px solid #50699d;
+    border-radius: 50%;
+    background: #263d69;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.swap:hover {
+    background: #4569b8;
+    transform: rotate(180deg);
+}
+
+.result {
+    color: #7294ff;
+}
+
+.rate-info {
+    margin-top: 22px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #16263f;
+    color: #9baac0;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.rate-info strong {
+    color: white;
+}
+
+.convert-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 16px;
+    background: #5578e9;
+    border: none;
+    border-radius: 11px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.convert-btn:hover {
+    background: #4164d2;
+}
+
+#message {
+    margin-top: 13px;
+    min-height: 17px;
+    text-align: center;
+    font-size: 13px;
+    color: #f87171;
+}
+
+.chart-box {
+    margin-top: 22px;
+    padding: 17px;
+    background: #1b273a;
+    border: 1px solid #33425b;
+    border-radius: 14px;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 8px;
+}
+
+.chart-header h3 {
+    font-size: 15px;
+}
+
+.chart-header span {
+    color: #7294ff;
+    font-size: 12px;
+}
+
+#rateChart {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+.chart-grid {
+    stroke: #344258;
+    stroke-dasharray: 4 5;
+}
+
+.chart-line {
+    fill: none;
+    stroke: #7294ff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.chart-area {
+    fill: url(#chartGradient);
+}
+
+.chart-dot {
+    fill: #7294ff;
+    stroke: #111a2a;
+    stroke-width: 3;
+}
+
+.chart-label {
+    fill: #899bb5;
+    font-size: 11px;
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+    color: #657087;
+    font-size: 12px;
+    border-top: 1px solid #202b40;
+}
+
+@media(max-width: 480px) {
+    header {
+        padding: 20px;
+    }
+
+    .converter {
+        padding: 23px 17px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    input {
+        font-size: 20px;
+    }
+
+    select {
+        width: 115px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NURI <span>CONVERTER</span></div>
+
+    <nav>
+        <a href="index.html">Басты бет</a>
+        <a href="currencies.html">Валюталар</a>
+    </nav>
+
+    <div class="status">● ЖҮЙЕ ЖҰМЫС ІСТЕП ТҰР</div>
+</header>
+
+<main>
+<section class="converter">
+
+    <h1>Валюта конвертері</h1>
+
+    <p class="subtitle">
+        Валютаны онлайн жылдам әрі оңай айырбастау
+    </p>
+
+    <div class="field">
+        <label>МЕНДЕ БАР</label>
+
+        <div class="input-row">
+            <input type="number" id="amount"
+                value="100" min="0" step="any">
+
+            <select id="fromCurrency"></select>
+        </div>
+    </div>
+
+    <button class="swap" id="swapBtn">⇅</button>
+
+    <div class="field">
+        <label>МЕН АЛАМЫН</label>
+
+        <div class="input-row">
+            <input type="text" id="result"
+                class="result" value="Жүктелуде..."
+                readonly>
+
+            <select id="toCurrency"></select>
+        </div>
+    </div>
+
+    <div class="rate-info">
+        <div>
+            Айырбастау бағамы:
+            <strong id="rate">Жүктелуде...</strong>
+        </div>
+
+        <div>
+            Бағам күні:
+            <strong id="updated">—</strong>
+        </div>
+    </div>
+
+    <button class="convert-btn" id="convertBtn">
+        Айырбастау
+    </button>
+
+    <p id="message"></p>
+
+    <div class="chart-box">
+        <div class="chart-header">
+            <h3>Бағам тарихы</h3>
+            <span>Соңғы 7 күн</span>
+        </div>
+
+        <svg id="rateChart" viewBox="0 0 600 220">
+            <text x="300" y="110"
+                text-anchor="middle"
+                fill="#899bb5">
+                График жүктелуде...
+            </text>
+        </svg>
+
+        <div id="chartStatus"
+            style="color:#899bb5;font-size:12px;margin-top:10px;">
+            Деректер жүктелуде...
+        </div>
+    </div>
+
+</section>
+</main>
+
+<footer>
+    © 2026 NURI CONVERTER | Барлық құқықтар қорғалған
+</footer>
+
+<script>
+
+// Валюталар
+const currencies = {
+    USD: "🇺🇸 USD — АҚШ доллары",
+    EUR: "🇪🇺 EUR — Еуро",
+    KZT: "🇰🇿 KZT — Қазақстан теңгесі",
+    RUB: "🇷🇺 RUB — Ресей рублі",
+    GBP: "🇬🇧 GBP — Британ фунты",
+    CNY: "🇨🇳 CNY — Қытай юані",
+    TRY: "🇹🇷 TRY — Түрік лирасы",
+    AED: "🇦🇪 AED — БАӘ дирхамы",
+    JPY: "🇯🇵 JPY — Жапон иенасы",
+    KRW: "🇰🇷 KRW — Оңтүстік Корея воны",
+    CHF: "🇨🇭 CHF — Швейцария франкі",
+    CAD: "🇨🇦 CAD — Канада доллары",
+    AUD: "🇦🇺 AUD — Австралия доллары",
+    INR: "🇮🇳 INR — Үнді рупиясы",
+    UZS: "🇺🇿 UZS — Өзбек сомы",
+    KGS: "🇰🇬 KGS — Қырғыз сомы",
+    PLN: "🇵🇱 PLN — Польша злотыйы",
+    SEK: "🇸🇪 SEK — Швеция кронасы",
+    NOK: "🇳🇴 NOK — Норвегия кронасы",
+    SGD: "🇸🇬 SGD — Сингапур доллары",
+    GEL: "🇬🇪 GEL — Грузия лариі",
+    AZN: "🇦🇿 AZN — Әзербайжан манаты",
+    TJS: "🇹🇯 TJS — Тәжікстан сомониі",
+    SAR: "🇸🇦 SAR — Сауд риялы",
+    HKD: "🇭🇰 HKD — Гонконг доллары",
+    THB: "🇹🇭 THB — Тай баты",
+    BRL: "🇧🇷 BRL — Бразилия реалы",
+    MXN: "🇲🇽 MXN — Мексика песосы",
+    ZAR: "🇿🇦 ZAR — Оңтүстік Африка ранды",
+    NZD: "🇳🇿 NZD — Жаңа Зеландия доллары"
+};
+
+// Элементтер
+const from = document.getElementById("fromCurrency");
+const to = document.getElementById("toCurrency");
+const amount = document.getElementById("amount");
+const result = document.getElementById("result");
+const rate = document.getElementById("rate");
+const updated = document.getElementById("updated");
+const message = document.getElementById("message");
+
+let rates = {};
+let base = "";
+let requestNumber = 0;
+let chartRequest = 0;
+
+// Валюталарды толтыру
+function fillCurrencies() {
+    Object.entries(currencies).forEach(([code, name]) => {
+        from.add(new Option(name, code));
+        to.add(new Option(name, code));
+    });
+
+    from.value = "USD";
+    to.value = "KZT";
+}
+
+// Сандарды форматтау
+function formatNumber(number) {
+    return Number(number).toLocaleString("kk-KZ", {
+        maximumFractionDigits: 4
+    });
+}
+
+// API арқылы бағам алу
+async function fetchRates(currency) {
+    const code = currency.toLowerCase();
+
+    const urls = [
+        `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${code}.min.json`,
+        `https://latest.currency-api.pages.dev/v1/currencies/${code}.min.json`
+    ];
+
+    let lastError;
+
+    for (const url of urls) {
+        try {
+            const controller = new AbortController();
+            const timeout = setTimeout(
+                () => controller.abort(), 8000
+            );
+
+            try {
+                const response = await fetch(url, {
+                    signal: controller.signal
+                });
+
+                if (!response.ok) {
+                    throw new Error("HTTP " + response.status);
+                }
+
+                const data = await response.json();
+
+                if (!data[code] || typeof data[code] !== "object") {
+                    throw new Error("API деректері қате");
+                }
+
+                return data;
+            } finally {
+                clearTimeout(timeout);
+            }
+        } catch (error) {
+            lastError = error;
+        }
+    }
+
+    throw lastError || new Error("API қолжетімсіз");
+}
+
+// Бағамдарды жүктеу
+async function getRates() {
+    const currency = from.value;
+    const id = ++requestNumber;
+
+    message.textContent = "";
+    message.style.color = "#f87171";
+
+    result.value = "Жүктелуде...";
+    rate.textContent = "Жүктелуде...";
+
+    if (currency === to.value) {
+        base = currency;
+        rates = {[currency.toLowerCase()]: 1};
+        calculate();
+        updated.textContent = "Бірдей валюта";
+        return;
+    }
+
+    try {
+        const data = await fetchRates(currency);
+
+        if (id !== requestNumber) return;
+
+        const code = currency.toLowerCase();
+
+        rates = data[code];
+        base = currency;
+
+        updated.textContent = data.date || "Көрсетілмеген";
+
+        calculate();
+
+    } catch (error) {
+        if (id !== requestNumber) return;
+
+        result.value = "Қате";
+        rate.textContent = "Қолжетімсіз";
+
+        message.textContent =
+            "Бағамды жүктеу мүмкін болмады. Интернетті тексеріңіз.";
+
+        console.error("Currency API:", error);
+    }
+}
+
+// Валютаны айырбастау
+function calculate() {
+    const value = Number(amount.value);
+    const a = from.value;
+    const b = to.value;
+
+    if (
+        amount.value.trim() === "" ||
+        !Number.isFinite(value) ||
+        value < 0
+    ) {
+        result.value = "—";
+        return;
+    }
+
+    if (a === b) {
+        result.value = formatNumber(value);
+        rate.textContent = `1 ${a} = 1 ${b}`;
+        return;
+    }
+
+    if (base !== a) {
+        result.value = "Жүктелуде...";
+        return;
+    }
+
+    const exchangeRate = rates[b.toLowerCase()];
+
+    if (typeof exchangeRate !== "number") {
+        result.value = "Бағам жоқ";
+        rate.textContent = "Қолжетімсіз";
+        return;
+    }
+
+    result.value = formatNumber(value * exchangeRate);
+
+    rate.textContent =
+        `1 ${a} = ${formatNumber(exchangeRate)} ${b}`;
+}
+
+// Валюталарды ауыстыру
+function swapCurrencies() {
+    const oldCurrency = from.value;
+
+    from.value = to.value;
+    to.value = oldCurrency;
+
+    getRates();
+    loadChart();
+}
+
+// Оқиғалар
+amount.addEventListener("input", calculate);
+
+from.addEventListener("change", () => {
+    getRates();
+    loadChart();
+});
+
+to.addEventListener("change", () => {
+    calculate();
+    loadChart();
+});
+
+document.getElementById("swapBtn")
+    .addEventListener("click", swapCurrencies);
+
+document.getElementById("convertBtn")
+    .addEventListener("click", () => {
+
+        if (
+            amount.value.trim() === "" ||
+            !Number.isFinite(Number(amount.value)) ||
+            Number(amount.value) < 0
+        ) {
+            message.style.color = "#f87171";
+            message.textContent = "Дұрыс соманы енгізіңіз.";
+            return;
+        }
+
+        if (base !== from.value) {
+            getRates();
+            return;
+        }
+
+        calculate();
+
+        message.style.color = "#4ade80";
+        message.textContent = "Айырбастау сәтті орындалды!";
+    });
+
+// Тарихи бағам алу
+async function getHistoricalRate(date, baseCurrency, targetCurrency) {
+    const base = baseCurrency.toLowerCase();
+    const target = targetCurrency.toLowerCase();
+
+    const urls = [
+        `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${date}/v1/currencies/${base}.min.json`,
+        `https://${date}.currency-api.pages.dev/v1/currencies/${base}.min.json`
+    ];
+
+    for (const url of urls) {
+        try {
+            const response = await fetch(url);
+
+            if (!response.ok) continue;
+
+            const data = await response.json();
+            const value = data[base]?.[target];
+
+            if (typeof value === "number") {
+                return {date, value};
+            }
+        } catch (error) {
+            console.log("Тарихи бағам қолжетімсіз:", date);
+        }
+    }
+
+    return null;
+}
+
+// Графикті жүктеу
+async function loadChart() {
+    const id = ++chartRequest;
+
+    const baseCurrency = from.value;
+    const target = to.value;
+
+    const chart = document.getElementById("rateChart");
+    const status = document.getElementById("chartStatus");
+
+    status.textContent = "Бағам тарихы жүктелуде...";
+
+    if (baseCurrency === target) {
+        chart.innerHTML = `
+            <text x="300" y="110"
+                text-anchor="middle"
+                fill="#899bb5">
+                Бірдей валюталар
+            </text>
+        `;
+        status.textContent = "Бірдей валюталар үшін график қажет емес.";
+        return;
+    }
+
+    const dates = [];
+
+    for (let i = 6; i >= 0; i--) {
+        const date = new Date();
+        date.setUTCDate(date.getUTCDate() - i);
+        dates.push(date.toISOString().slice(0, 10));
+    }
+
+    try {
+        const results = await Promise.all(
+            dates.map(date =>
+                getHistoricalRate(date, baseCurrency, target)
+            )
+        );
+
+        if (id !== chartRequest) return;
+
+        const points = results.filter(item => item !== null);
+
+        if (points.length < 2) {
+            chart.innerHTML = `
+                <text x="300" y="110"
+                    text-anchor="middle"
+                    fill="#899bb5">
+                    Тарихи деректер жеткіліксіз
+                </text>
+            `;
+
+            status.textContent = "График уақытша қолжетімсіз.";
+            return;
+        }
+
+        const values = points.map(p => p.value);
+
+        const min = Math.min(...values);
+        const max = Math.max(...values);
+
+        const difference = max - min || max * 0.01 || 1;
+
+        const lower = min - difference * 0.15;
+        const upper = max + difference * 0.15;
+
+        const width = 600;
+        const height = 220;
+
+        const left = 45;
+        const right = 15;
+        const top = 15;
+        const bottom = 35;
+
+        const plotWidth = width - left - right;
+        const plotHeight = height - top - bottom;
+
+        const coordinates = points.map((p, i) => {
+            const x = left +
+                (i / (points.length - 1)) * plotWidth;
+
+            const y = top +
+                ((upper - p.value) / (upper - lower)) * plotHeight;
+
+            return {x, y, value: p.value, date: p.date};
+        });
+
+        const line = coordinates.map(p =>
+            `${p.x},${p.y}`
+        ).join(" ");
+
+        const first = coordinates[0];
+        const last = coordinates[coordinates.length - 1];
+
+        const area = `
+            ${first.x},${height - bottom}
+            ${line}
+            ${last.x},${height - bottom}
+        `;
+
+        const grid = [0, 1, 2, 3].map(i => {
+            const y = top + i * plotHeight / 3;
+
+            return `
+                <line x1="${left}" y1="${y}"
+                    x2="${width-right}" y2="${y}"
+                    class="chart-grid"/>
+            `;
+        }).join("");
+
+        const dots = coordinates.map(p => `
+            <circle cx="${p.x}" cy="${p.y}"
+                r="5" class="chart-dot">
+                <title>${p.date}: ${formatNumber(p.value)} ${target}</title>
+            </circle>
+        `).join("");
+
+        const labels = coordinates.map((p, i) => {
+            if (
+                i !== 0 &&
+                i !== coordinates.length - 1 &&
+                i % 2 !== 0
+            ) return "";
+
+            return `
+                <text x="${p.x}" y="${height - 10}"
+                    text-anchor="middle"
+                    class="chart-label">
+                    ${p.date.slice(5)}
+                </text>
+            `;
+        }).join("");
+
+        const trend = last.value >= first.value
+            ? "↗️ Өсу"
+            : "↘️ Төмендеу";
+
+        const gradient = `
+            <defs>
+                <linearGradient id="chartGradient"
+                    x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%"
+                        stop-color="#7294ff"
+                        stop-opacity="0.35"/>
+                    <stop offset="100%"
+                        stop-color="#7294ff"
+                        stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+        `;
+
+        chart.innerHTML = `
+            ${gradient}
+            ${grid}
+            <polygon points="${area}" class="chart-area"/>
+            <polyline points="${line}" class="chart-line"/>
+            ${dots}
+            ${labels}
+        `;
+
+        status.textContent =
+            `${trend} | ${points.length} күн | ${baseCurrency} → ${target}`;
+
+    } catch (error) {
+        if (id !== chartRequest) return;
+
+        status.textContent = "Графикті жүктеу мүмкін болмады.";
+        console.error(error);
+    }
+}
+
+// Сайтты іске қосу
+fillCurrencies();
+getRates();
+loadChart();
+
+</script>
+
+</body>
+</html>

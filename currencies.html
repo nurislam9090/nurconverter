@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NURI CONVERTER — Валюталар</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #081426;
+    color: white;
+    padding: 25px;
+}
+
+header {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #42a5ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    color: #42a5ff;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 60px auto;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #aab8ca;
+    margin-bottom: 30px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid #31445f;
+    background: #12233b;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #12233b;
+    border: 1px solid #263d5b;
+    padding: 22px;
+    border-radius: 14px;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #42a5ff;
+}
+
+.code {
+    color: #42a5ff;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.name {
+    color: #b9c7d9;
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.status {
+    color: #aab8ca;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    color: #71839b;
+    margin-top: 60px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NURI CONVERTER</div>
+    <nav>
+        <a href="index.html">Басты бет</a>
+        <a href="currencies.html">Валюталар</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h1>Әлем валюталары</h1>
+    <p class="description">
+        Әртүрлі елдердің валюталарын және олардың теңгеге қатысты бағамын қараңыз.
+    </p>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Валютаны іздеу..."
+    >
+
+    <div class="grid" id="currencyList">
+        <p class="status">Валюталар жүктелуде...</p>
+    </div>
+
+    <p class="status" id="status"></p>
+</div>
+
+<footer>
+    © 2026 NURI CONVERTER. Барлық құқықтар қорғалған.
+</footer>
+
+<script>
+const currencies = {
+    USD: "АҚШ доллары",
+    EUR: "Еуро",
+    RUB: "Ресей рублі",
+    GBP: "Британ фунты",
+    CNY: "Қытай юані",
+    TRY: "Түрік лирасы",
+    KGS: "Қырғыз сомы",
+    UZS: "Өзбек сумы",
+    AED: "БАӘ дирхамы",
+    JPY: "Жапон иенасы",
+    KRW: "Оңтүстік Корея воны",
+    INR: "Үнді рупиясы",
+    CHF: "Швейцария франкі",
+    CAD: "Канада доллары",
+    AUD: "Австралия доллары",
+    PLN: "Поляк злотыйы",
+    SEK: "Швед кронасы",
+    NOK: "Норвег кронасы",
+    DKK: "Дания кронасы",
+    BRL: "Бразилия реалы",
+    SGD: "Сингапур доллары",
+    HKD: "Гонконг доллары",
+    THB: "Тай баты",
+    AZN: "Әзербайжан манаты",
+    GEL: "Грузин лариі",
+    AMD: "Армян драмы",
+    BYN: "Беларусь рублі",
+    UAH: "Украина гривнасы",
+    KZT: "Қазақстан теңгесі"
+};
+
+const list = document.getElementById("currencyList");
+const search = document.getElementById("search");
+const statusText = document.getElementById("status");
+
+let currencyData = [];
+
+function renderCurrencies() {
+    const query = search.value.trim().toLocaleLowerCase("kk");
+
+    const filtered = currencyData.filter(item =>
+        item.code.toLowerCase().includes(query) ||
+        item.name.toLocaleLowerCase("kk").includes(query)
+    );
+
+    list.innerHTML = "";
+
+    if (filtered.length === 0) {
+        list.innerHTML = "<p>Валюта табылмады.</p>";
+        return;
+    }
+
+    filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+            <div class="code">${item.code}</div>
+            <div class="name">${item.name}</div>
+            <div class="price">
+                ${item.rate.toLocaleString("kk-KZ", {
+                    maximumFractionDigits: 2
+                })} ₸
+            </div>
+            <div class="name">1 ${item.code} бағамы</div>
+        `;
+
+        list.appendChild(card);
+    });
+}
+
+async function loadCurrencies() {
+    try {
+        statusText.textContent = "Валюталар жүктелуде...";
+
+        const response = await fetch(
+            "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/kzt.json"
+        );
+
+        if (!response.ok) throw new Error("API қатесі");
+
+        const data = await response.json();
+
+        currencyData = Object.entries(currencies)
+            .map(([code, name]) => ({
+                code,
+                name,
+                rate: code === "KZT" ? 1 : 1 / data.kzt[code.toLowerCase()]
+            }))
+            .filter(item => Number.isFinite(item.rate));
+
+        renderCurrencies();
+        statusText.textContent = "Валюталар сәтті жүктелді.";
+    } catch (error) {
+        statusText.textContent = "Қате! Интернетті тексеріңіз.";
+    }
+}
+
+search.addEventListener("input", renderCurrencies);
+
+loadCurrencies();
+</script>
+
+</body>
+</html>
